@@ -1,10 +1,15 @@
-# Escuela Segura Venezuela
-Portal independiente de La Movida de SST+.
-## Operación
-1. En Supabase Auth, permitir la URL https://escuelasegura.movidasst.com/ como redirect adicional (sin sustituir el sitio principal). Revisar entrega de correo.
-2. Los voluntarios ingresan con el correo confirmado de su registro. Se usa el vínculo existente o coincidencia única de correo confirmado; no se duplican integrantes. La autorización pública de perfil es explícita.
-3. Coordinación usa la tabla existente administradores_portal; no se crean administradores nuevos. Puede revisar solicitudes, vincular representantes por correo confirmado, aprobar escuelas y publicar actividades.
-4. Confirmar autorización institucional antes de publicar. Las fichas públicas no contienen planos, diagnósticos ni contactos privados. No registrar datos identificables de menores. Las evidencias textuales privadas no reemplazan un archivo institucional.
-5. Los instrumentos orientativos se basan en COVENIN 3791:2002, FEDE 2007 y los marcos internacionales; comprobar vigencia y adaptar a la escuela. No redistribuir normas sin autorización.
-## Alcance y pendientes
-Versión inicial: no contiene datos ficticios. Cobertura por entidades mediante cuadrícula, no cartografía geográfica. Herramientas de diagnóstico orientativas con observaciones, no cálculo certificado. Informes imprimibles. Catálogo de formación sin sesiones programadas. No incluye almacenamiento de fotos, QR, conexión automática a Moodle, pruebas completas de autenticación ni edición de registros técnicos ya guardados. La PWA requiere conexión para autenticar y consultar datos.
+# Escuela Segura Venezuela — operación v2
+## Acceso
+Ingresar en https://escuelasegura.movidasst.com/ con la cédula/documento y código de cinco caracteres del Directorio. No se pide correo, contraseña nueva ni registro adicional. La función escuela-segura-login valida las credenciales en Supabase, aplica límites de intentos por documento y crea una sesión vinculada a la identidad existente.
+## Voluntariado
+1. El integrante solicita incorporación y elige áreas, modalidad, disponibilidad y consentimiento de publicación.
+2. Coordinación ingresa con sus credenciales de integrante. El permiso de administración proviene de administradores_portal.
+3. En Mi espacio → Coordinación del voluntariado puede buscar, activar, rechazar, suspender o devolver a revisión.
+4. Solo los voluntarios activos con consentimiento aparecen en el listado público. Los pendientes o suspendidos no pueden gestionar expedientes escolares.
+5. Coordinación asigna otros voluntarios activos desde el expediente de cada escuela.
+## Escuelas
+Registrar los datos institucionales, población y autorización. Dirección, contacto y observaciones son privados. Coordinación revisa y publica la ficha; modificar datos públicos desde una cuenta no administradora retira su publicación hasta nueva revisión. Los instrumentos técnicos y planes de acción permanecen privados. Nunca registrar información identificable de menores.
+## Diseño
+Identidad horizontal oficial del HUB, colores #007B85 #00205b #70ad47 #ffb600, tipografía Inter, navegación inferior SVG. Pantallas independientes.
+## Verificación y pendientes
+La base y las reglas de aprobación están implementadas; se comprobó que el acceso anónimo no puede leer expedientes ni ejecutar la función de credenciales, y que un integrante no puede autoaprobarse. Falta prueba de ingreso con una cuenta real y confirmación visual del dominio. Mapa geográfico, credenciales/QR y Moodle se posponen. La imagen Open Graph apunta a preview.jpg, que debe estar subida al repositorio.
